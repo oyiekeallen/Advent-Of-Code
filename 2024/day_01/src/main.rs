@@ -4,7 +4,6 @@ use std::collections::{BinaryHeap, HashMap};
 use std::cmp::Reverse;
 
 fn main() {
-
     println!("Part A result is {} and Part B result is {}", part_a(), part_b())
 }
 
