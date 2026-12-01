@@ -19,5 +19,6 @@ Cargo.lock
 
 ## Ignore AOC puzzle input
 input.txt
+output.txt
 
 # End of https://www.toptal.com/developers/gitignore/api/rust
