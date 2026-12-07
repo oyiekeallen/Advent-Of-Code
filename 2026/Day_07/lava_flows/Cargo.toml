@@ -1,0 +1,8 @@
+[package]
+name = "lava_flows"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+good_lp = { version = "1.15.3", default-features = false, features = ["microlp"] }
+scan_fmt = "0.2.6"
