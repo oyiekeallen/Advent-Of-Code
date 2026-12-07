@@ -69,15 +69,16 @@ pub fn get_coordinates(coordinate: &str, equations: &[Equation]) -> (i32, i32) {
                 }
             }
         }
-    } // `get_xy` drops here, releasing the borrow on `vars`
-
-    let mut problem = vars.minimise(Expression::from(0)).using(microlp);
-    for c in constraints {
-        problem = problem.with(c);
     }
 
-    let sol = problem.solve().expect("No valid coordinate solution");
+    let mut problem = vars.minimise(Expression::from(0)).using(microlp);
+
+    for constraint in constraints {
+        problem = problem.with(constraint);
+    }
+
+    let solution = problem.solve().expect("No valid coordinate solution");
     let &(ux, uy) = xy.get(coordinate).unwrap_or_else(|| panic!("Missing '{}'", coordinate));
 
-    (sol.value(ux).round() as i32, sol.value(uy).round() as i32)
+    (solution.value(ux).round() as i32, sol.value(uy).round() as i32)
 }
