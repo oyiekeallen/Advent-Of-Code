@@ -17,6 +17,37 @@ Cargo.lock
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb
 
+### zig ###
+# Zig programming language
+
+/zig-out/
+/.zig-cache/
+/zig-cache/
+/zig-pkg/
+
+.zig-cache/
+zig-out/
+build/
+build-*/
+docgen_tmp/
+
+# Compiled binaries and object files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+
+# Test and coverage artifacts
+*.gcda
+*.gcno
+*.gcov
+
+
 ## Ignore AOC puzzle input
 input.txt
 output.txt
