@@ -12,9 +12,8 @@ pub fn get_light_coordinates<T: BufRead + Seek>(
 ) -> (i64, i64) {
     input.seek(SeekFrom::Start(0)).unwrap();
 
-    // 1. Build undirected adjacency map of all lights
     let mut lights: HashMap<i32, HashSet<i32>> = HashMap::new();
-
+    
     for line in input.lines().map_while(Result::ok) {
         if let Some((left, right)) = line.trim().split_once('-') {
             if let Ok(light) = left.trim().parse::<i32>() {
@@ -52,7 +51,7 @@ pub fn get_light_coordinates<T: BufRead + Seek>(
         (first_adjacent_light, (1, 0)),
         (second_adjacent_light, (0, 1)),
     ]);
-    
+
     let mut occupied_grid_cells: HashSet<(i64, i64)> =
         HashSet::from([(0, 0), (1, 0), (0, 1)]);
 
@@ -122,6 +121,7 @@ pub fn get_light_coordinates<T: BufRead + Seek>(
         let (local_x, local_y) = local_grid_positions[&light_id];
         DVec2::new(local_x as f64, local_y as f64).extend(1.0)
     };
+
     let build_world_column = |(world_x, world_y): (i64, i64)| {
         DVec2::new(world_x as f64, world_y as f64).extend(1.0)
     };
