@@ -1,13 +1,12 @@
 use std::io::{BufRead, Seek, SeekFrom};
 use std::collections::HashSet;
 
-/// Counts all squares (both axis-aligned and diagonal/rotated) from any BufRead source.
+
 pub fn count_squares<R: BufRead + Seek>(mut reader: R) -> usize {
     reader.seek(SeekFrom::Start(0)).unwrap();
     count_squares_filtered(reader, false)
 }
 
-/// Counts only diagonal/rotated squares from any BufRead source.
 pub fn count_diagonal_squares<R: BufRead + Seek>(mut reader: R) -> usize {
     reader.seek(SeekFrom::Start(0)).unwrap();
     count_squares_filtered(reader, true)
