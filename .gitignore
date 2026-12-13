@@ -65,4 +65,7 @@ docgen_tmp/
 input.txt
 output.txt
 
+## Vs code
+.vscode/settings.json
+
 # End of https://www.toptal.com/developers/gitignore/api/rust
