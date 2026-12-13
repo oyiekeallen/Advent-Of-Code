@@ -17,6 +17,19 @@ Cargo.lock
 # MSVC Windows builds of rustc generate these, which store debugging information
 *.pdb
 
+# CMake build artifacts
+**/build/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/Makefile
+**/_deps/
+**/*.a
+**/*.so
+**/*.dylib
+**/*.exe
+
+
 ### zig ###
 # Zig programming language
 

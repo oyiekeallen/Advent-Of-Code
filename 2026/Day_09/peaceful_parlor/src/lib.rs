@@ -3,7 +3,6 @@ use std::collections::VecDeque;
 use std::collections::HashMap;
 use std::io::{self, BufRead, BufReader, Seek, SeekFrom};
 
-// 4-bit direction masks: Up = 1, Down = 2, Left = 4, Right = 8
 const UP: u8 = 1 << 0;
 const DOWN: u8 = 1 << 1;
 const LEFT: u8 = 1 << 2;
@@ -289,14 +288,12 @@ pub fn solve_mainboard_ilp<R: BufRead + Seek>(reader: &mut R) -> io::Result<u64>
             break result;
         }
 
-        // Otherwise, forbid every sub-loop found in this iteration
         for cycle in cycles {
             let vars_in_cycle: Vec<Variable> = cycle.iter().map(|e| edge_vars[e]).collect();
             subtour_cuts.push(vars_in_cycle);
         }
     };
 
-    // 4. Reconstruct final tile shapes and sum the print time
     let mut total_microseconds: u64 = 0;
     for r in 0..rows {
         for c in 0..cols {
